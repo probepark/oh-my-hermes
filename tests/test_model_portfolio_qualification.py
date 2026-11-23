@@ -172,7 +172,7 @@ class PortfolioTests(unittest.TestCase):
         retired = {row["canonical_model_id"] for row in rows if row["disposition"] == "excluded_superseded"}
         self.assertEqual(
             retired,
-            {"claude-fable-5", "glm-5.2", "claude-opus-5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "kimi-k3",
+            {"claude-fable-5", "glm-5.2", "glm-5.3", "claude-opus-5", "gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "kimi-k3",
              "gpt-6-astra"},
         )
         # List-price multipliers alone cannot prove role-specific efficiency.

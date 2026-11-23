@@ -140,7 +140,7 @@ HERMES_MIXTURE_CATEGORY_CHAINS: dict[str, tuple[tuple[str, str], ...]] = {
     # rejected ecosystem cannot exhaust the whole chain. Opus 5.5 left the
     # tail: a frontier model at the end of a cheap lane inverts cost order.
     "unspecified-low": (
-        ("glm-5.3", "low"),
+        ("glm-5.4", "low"),
         ("deepseek-flash", "low"),
         ("gpt-6.2-sol", "low"),
         ("claude-sonnet-5-5", "low"),
@@ -544,6 +544,10 @@ HERMES_MIXTURE_ALIAS_PROVIDER_FAMILIES: dict[str, tuple[str, ...]] = {
     "gpt-5.6-luna": ("openai-codex", "openai"),
     "gpt-5.6-sol": ("openai-codex", "openai"),
     "gpt-5.6-terra": ("openai-codex", "openai"),
+    # GLM-5.4 (2026-11-23) opened on Z.ai's GLM Coding Plan only; no
+    # OpenRouter or OpenCode listing was observed, so no relay family.
+    "glm-5.4": ("zai",),
+    # Retired on 2026-11-23 when GLM-5.4 took its only slot; still served.
     "glm-5.3": ("zai", "openrouter", "opencode"),
     "glm-5.3-flash": ("zai", "openrouter", "opencode"),
     # Recognition-only, in no shipped chain (catalog sync, 2026-10-28): Z.ai's

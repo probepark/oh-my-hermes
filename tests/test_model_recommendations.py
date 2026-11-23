@@ -323,7 +323,7 @@ class RecommendationCatalogTests(unittest.TestCase):
             # 2026-08-19). Opus 5.5 left the tail: a frontier model at the end
             # of a cheap lane inverts cost order.
             "unspecified-low": (
-                ["glm-5.3", "deepseek-flash", "gpt-6.2-sol", "claude-sonnet-5-5"], "low",
+                ["glm-5.4", "deepseek-flash", "gpt-6.2-sol", "claude-sonnet-5-5"], "low",
             ),
             # Fable left the tail of `quick` for the same reason.
             "quick": (["glm-5.3-flash", "gpt-6-luna", "claude-haiku-5-5", "kimi-k3.1-pro"], "low"),

@@ -117,7 +117,7 @@ RECOMMENDATION_DECISIONS: Final[dict[str, tuple[str, ...]]] = {
         "categories:visual-engineering", "categories:writing", "categories:x-search",
         "domain_affinities:x_platform_data",
     ),
-    "glm-5.3": ("categories:unspecified-low",),
+    "glm-5.4": ("categories:unspecified-low",),
     "glm-5.3-flash": ("categories:quick", "categories:swarm"),
     "gpt-6-luna": ("categories:quick", "categories:simple-work", "categories:swarm"),
     "gpt-6.2-astra": (
@@ -154,6 +154,7 @@ RETIREMENT_DECISIONS: Final[dict[str, dict[str, object]]] = {
     for model, successor, scope, decision_date in (
         ("claude-fable-5", "claude-fable-5-1", "all_shipped_chains", "2026-09-11"),
         ("glm-5.2", "glm-5.3", "all_shipped_chains", "2026-09-11"),
+        ("glm-5.3", "glm-5.4", "all_shipped_chains", "2026-11-23"),
         ("glm-5.2-ultrafast", "glm-5.3-flash", "all_shipped_chains", "2026-09-11"),
         ("deepseek-v3.2", "deepseek-v4.1-flash", "all_shipped_chains", "2026-09-11"),
         ("claude-opus-5", "claude-opus-5-5", "all_shipped_chains", "2026-09-23"),

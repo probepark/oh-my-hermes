@@ -355,19 +355,24 @@ class MixtureCategoryProjectionTest(unittest.TestCase):
             "quick",
         )
 
-    def test_a_53_generation_head_labels_its_category(self):
+    def test_a_54_generation_head_labels_its_category(self):
+        # GLM-5.4 took GLM-5.3's only slot on 2026-11-23; the retired id
+        # stays recognized and priced but labels no category.
         self.assertEqual(
-            mixture_category_for("glm-5.3", "low", parent_model="kimi-k3"),
+            mixture_category_for("glm-5.4", "low", parent_model="kimi-k3"),
             "unspecified-low",
         )
+        self.assertEqual(mixture_category_for("glm-5.3", "low", parent_model="kimi-k3"), "")
 
     def test_a_highspeed_variant_projects_onto_its_base_models_category(self):
-        # Z.ai serves its own 5.3 speed tier as glm-5.3-highspeed; the chains
-        # name only the base model, so the variant projects onto it.
+        # A speed tier projects onto its base model's category, so it follows
+        # the base: Z.ai's glm-5.3-highspeed lost its label when GLM-5.3 left
+        # the shipped chains, and a 5.4 tier spelled the same way gets 5.4's.
         self.assertEqual(
-            mixture_category_for("glm-5.3-highspeed", "low", parent_model="kimi-k3"),
+            mixture_category_for("glm-5.4-highspeed", "low", parent_model="kimi-k3"),
             "unspecified-low",
         )
+        self.assertEqual(mixture_category_for("glm-5.3-highspeed", "low", parent_model="kimi-k3"), "")
 
     def test_every_head_labels_its_own_category_except_the_accepted_collisions(self):
         # A head shared by two categories labels only the earlier one in
@@ -421,10 +426,15 @@ class MixtureCategoryProjectionTest(unittest.TestCase):
         # OpenGateway Ultrafast tier: glm-5.3 via glm-5.3-ultrafast); the
         # variant projects onto the base model's category instead of leaving
         # the HUD row unlabeled. Kimi K3's tier lost its label with its base
-        # model, which left the shipped chains on 2026-10-24.
+        # model, which left the shipped chains on 2026-10-24, and GLM-5.3's
+        # tier lost its own the same way on 2026-11-23.
+        self.assertEqual(
+            mixture_category_for("glm-5.3-flash-ultrafast", "low", parent_model="gpt-5.6-sol"),
+            "quick",
+        )
         self.assertEqual(
             mixture_category_for("glm-5.3-ultrafast", "low", parent_model="gpt-5.6-sol"),
-            "unspecified-low",
+            "",
         )
         self.assertEqual(
             mixture_category_for("kimi-k3-ultrafast", "low", parent_model="gpt-5.6-sol"),
@@ -762,9 +772,10 @@ class MixtureCategoryProjectionTest(unittest.TestCase):
                     cost(spelling, 1_000, 1_000, 1_000_000),
                     cost("glm-5.3", 1_000, 1_000, 1_000_000),
                 )
-                # And the shipped chains name only the base model, so the tier
-                # projects onto the category its base sits in.
-                self.assertEqual(mixture_category_for(spelling, "low", parent_model="kimi-k3"), "unspecified-low")
+                # The tier projects onto its base model's category, and its
+                # base left the shipped chains on 2026-11-23 (GLM-5.4 took the
+                # slot), so the tier is priced but labels no category.
+                self.assertEqual(mixture_category_for(spelling, "low", parent_model="kimi-k3"), "")
                 self.assertEqual(mixture_category_for(spelling, "xhigh", parent_model="kimi-k3"), "")
 
     def test_a_routed_architect_child_is_labeled_architect(self):

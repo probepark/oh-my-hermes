@@ -53,6 +53,7 @@ MODEL_DISPLAY_LABELS: Final[dict[str, str]] = {
     "gemini-4-argon": "Gemini 4 Argon",
     "glm-5.3": "GLM 5.3",
     "glm-5.3-flash": "GLM 5.3 Flash",
+    "glm-5.4": "GLM 5.4",
     "gpt-5.6-luna": "GPT-5.6 Luna",
     "gpt-5.6-sol": "GPT-5.6 Sol",
     "gpt-5.6-terra": "GPT-5.6 Terra",

@@ -183,10 +183,13 @@ _DEEPSEEK_FLASH = _candidate(
     ("deepseek", "openrouter", "opencode"),
     reasoning="Editorial budget reasoning recommendation; not a benchmark claim.",
 )
-_GLM_53 = _candidate(
-    "glm-5.3",
+# GLM-5.4 holds the slot GLM-5.3 held (owner decision, 2026-11-23). Z.ai
+# opened it to every GLM Coding Plan user on 2026-11-23 with no per-token
+# price or model page yet, so the only serving family on record is `zai`.
+_GLM_54 = _candidate(
+    "glm-5.4",
     "glm",
-    ("zai", "openrouter", "opencode"),
+    ("zai",),
     reasoning="Editorial low-cost work recommendation; not a benchmark claim.",
 )
 _GLM_53_FLASH = _candidate(
@@ -340,12 +343,12 @@ SHIPPED_MODEL_RECOMMENDATIONS: Final[dict[str, object]] = {
         # provider ecosystem ends with a comparable-tier candidate from
         # another, so one rejected ecosystem cannot exhaust the whole chain
         # (observed live: a Codex-billed account 400'd every GLM child and
-        # quick fell straight to inherit). GLM 5.3 leads (owner decision,
-        # 2026-08-31). Opus 5.5 left the tail on 2026-10-13: a frontier model
+        # quick fell straight to inherit). GLM 5.4 leads (owner decision,
+        # 2026-11-23, in GLM 5.3's slot). Opus 5.5 left the tail on 2026-10-13: a frontier model
         # at the end of a cheap lane inverts cost order, so Sonnet 5.5 closes
         # it one tier down.
         "unspecified-low": [
-            _with_effort(_GLM_53, "low"),
+            _with_effort(_GLM_54, "low"),
             _with_effort(_DEEPSEEK_FLASH, "low"),
             _with_effort(_SOL, "low"),
             _with_effort(_SONNET_55, "low"),

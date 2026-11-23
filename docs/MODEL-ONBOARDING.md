@@ -400,7 +400,11 @@ Rules that have held across every onboarding so far:
   behind Gemini 4 Argon; on 2026-11-10 to Claude Fable 5.1 behind
   Fable 5.2, the `ultrabrain` head included; and on 2026-11-18 to GPT-6
   Astra behind GPT-6.2 Astra and GPT-6.1 Sol behind GPT-6.2 Sol, two lines
-  of one family moved in one pass, the shared final order included).
+  of one family moved in one pass, the shared final order included; and on
+  2026-11-23 to GLM 5.3 behind GLM 5.4, whose only slot was
+  `unspecified-low`; `quick` and `swarm` keep GLM 5.3 Flash because Z.ai
+  shipped no 5.4 Flash, and a 5.4 with no published page or price keeps the
+  family block and gets no contract or price row).
   Record each retirement as a `RETIREMENT_DECISIONS` row with its
   own `decision_date`. The table is keyed by model id, so a second
   retirement of the same id rewrites its row rather than adding one: GPT-5.6

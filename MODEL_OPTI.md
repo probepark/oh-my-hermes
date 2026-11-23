@@ -59,7 +59,7 @@ identical prompt. Nothing else about the pipeline changes per model.
 | `claude` | `claude-`; design-qualified alias `anthropic-claude-`; bare tiers `opus`/`sonnet`/`haiku`/`fable`/`mythos` | `claude-fable-5-2`, `claude-mythos-5-2`, `claude-fable-5-1`, `digitalocean/anthropic-claude-opus-5` |
 | `gemini` | `gemini-` | `gemini-4-argon`, `google/gemini-4-argon`, `gemini-3.1-pro` |
 | `kimi` | `kimi-` | `kimi-k3`, `kimi-k3-ultrafast`, `kimi-k3.1-pro`, `kimi-k3.1-pro-highspeed`, `moonshotai/kimi-k3.1-pro` |
-| `glm` | `glm-` | `glm-5.3`, `glm-5.3-flash`, `glm-5.2-ultrafast` |
+| `glm` | `glm-` | `glm-5.4`, `glm-5.3`, `glm-5.3-flash`, `glm-5.2-ultrafast` |
 | `grok` | `grok-` | `grok-build-0.1` |
 | `qwen` | `qwen-`, aliases `qwen3-`, `qwen3.`, `qwen4-`, and `qwen4.` | `qwen3-coder`, `qwen/qwen3.8-flash`, `qwen4-max`, `qwen/qwen4-max`, `qwen4-max-preview` |
 | `deepseek` | `deepseek-` | `deepseek-v4.1-flash`, `deepseek-flash` (the first-party pointer), `deepseek/deepseek-v4.1-flash` |
@@ -1658,7 +1658,7 @@ effort, in both lanes, the shared final order included.
   2026-10-24 neither can run on the maintainer host: OpenGateway lists no
   K3.1 id, and no Moonshot or OpenRouter key is configured.
 
-### `glm` (GLM 5.3, 5.3 Flash, 5.2, speed tiers)
+### `glm` (GLM 5.4, 5.3, 5.3 Flash, 5.2, speed tiers)
 
 - **Model trait:** an interleaved-reasoning style — thinking woven between
   tool calls. That style genuinely improves tool-result interpretation, but
@@ -1700,6 +1700,25 @@ effort, in both lanes, the shared final order included.
   `glm-4-flash-250414`. There is no static context or effort table in its
   core or provider sources. Qwen Code 0.28.0's Qwen Cloud preset lists
   `glm-5.3` with a 1M window and no effort ladder (a third-party host).
+- **GLM 5.4 (2026-11-23):** Z.ai opened `glm-5.4` to every GLM Coding Plan
+  user on 2026-11-23 ("new vision capabilities and stronger all-round
+  coding", Z.ai's head on X; 50% more weekly quota than 5.3). The release
+  notes, model page, and pricing table carry no 5.4 entry yet (official
+  absence, docs.z.ai read 2026-11-23: the model path returns 404). The
+  models.dev `zai-coding-plan` row lists a 1M window, 131,072 output, text /
+  image / video / PDF input, and a `low` / `high` / `max` effort ladder
+  (community). An upstream Hermes PR reports both Z.ai endpoints listing the
+  id, `reasoning_effort` accepted at every rung, and `thinking: disabled`
+  accepted, unlike 5.3 (observed by a third party, not on this machine).
+  So 5.4 gets the family block unchanged and no contract, no price row, and
+  no exact-model calibration until Z.ai publishes its own page; the block's
+  "5.3 cannot disable thinking" sentence still names 5.3 only and stays
+  byte-stable. It takes GLM 5.3's one shipped slot (`unspecified-low`,
+  owner decision 2026-11-23) with `zai` as its only serving family; GLM 5.3
+  leaves the shipped chains, stays recognized, priced and provider-mapped.
+  The named measurement pair is `glm-5.3` vs `glm-5.4` on
+  `benchmarks/live-model-tools/v1` at `low`, once a Coding Plan key exists
+  on the maintainer host.
 
 ### `qwen` (Qwen3-Coder)
 

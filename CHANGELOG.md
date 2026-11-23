@@ -4,6 +4,15 @@ All notable changes will be documented here.
 
 ## Unreleased
 
+- **GLM 5.4 takes GLM 5.3's slot in the shipped chains.** Z.ai opened `glm-5.4` to every GLM Coding Plan user on
+  2026-11-23 (vision input, stronger coding, 50% more weekly quota than 5.3). It now heads `unspecified-low`
+  (GLM 5.4 → DeepSeek V4.1 Flash → GPT-6.2 Sol → Claude Sonnet 5.5, all at `low`), with `zai` as its only serving
+  family; GLM 5.3 leaves the shipped chains and stays recognized, priced and provider-mapped, so a machine override
+  that names it still resolves and costs out. Z.ai has published no model page or per-token price for 5.4 yet, so it
+  has no contract and no price row (a run on it reports no cost estimate rather than an invented one) and keeps the
+  `glm` family calibration unchanged. `quick` and `swarm` keep GLM 5.3 Flash: Z.ai shipped no 5.4 Flash.
+  (`MODEL_OPTI.md` GLM section)
+
 - **omher: a bot's chat that stopped answering after a crash says why and gets going again.** When Hermes' gateway
   stops in the middle of a turn (a crash, a kill, Windows ending the process), Hermes brings that turn back as lost
   and keeps every later message of the chat in its own queue until someone acknowledges it, because the lost turn may

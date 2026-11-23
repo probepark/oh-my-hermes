@@ -169,9 +169,10 @@ class ModelChainsInterviewTests(unittest.TestCase):
         # Category order is the shipped dict order. Without an override the
         # options are 1) keep, [2) Ultrafast when the chain has a swappable
         # member], last) custom. Keep everything except `unspecified-low`
-        # (Ultrafast: GLM 5.3 has a priced tier; `quick` lost its swappable
-        # member when Kimi K3.1 Pro replaced K3 on 2026-10-24) and `writing`
-        # (custom entry).
+        # (Ultrafast when a member has a priced tier: GLM 5.3's tier made it
+        # swappable until GLM 5.4, which has none, took its slot on
+        # 2026-11-23; `quick` lost its swappable member when Kimi K3.1 Pro
+        # replaced K3 on 2026-10-24) and `writing` (custom entry).
         answers = []
         for name, chain in HERMES_MIXTURE_CATEGORY_CHAINS.items():
             has_ultrafast = _ultrafast_variant(tuple(chain)) is not None
@@ -193,10 +194,11 @@ class ModelChainsInterviewTests(unittest.TestCase):
                 )
             self.assertEqual((status, stderr), (0, ""), stdout)
             document = json.loads(_chains_path(root).read_text(encoding="utf-8"))
-            self.assertEqual(set(document["categories"]), {"unspecified-low", "writing"})
-            low_models = [entry["model"] for entry in document["categories"]["unspecified-low"]]
-            self.assertIn("glm-5.3-ultrafast", low_models)
-            self.assertNotIn("glm-5.3", low_models)
+            low_has_ultrafast = _ultrafast_variant(tuple(HERMES_MIXTURE_CATEGORY_CHAINS["unspecified-low"])) is not None
+            self.assertEqual(
+                set(document["categories"]),
+                {"unspecified-low", "writing"} if low_has_ultrafast else {"writing"},
+            )
             self.assertEqual(
                 document["categories"]["writing"],
                 [

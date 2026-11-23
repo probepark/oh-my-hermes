@@ -76,6 +76,8 @@ class ParityTests(unittest.TestCase):
         # Onboarded 2026-11-06, access-gated (Daybreak Red), so never chained:
         # GPT-6 Cyber follows Mythos 5.1.
         "gpt-6-cyber": ("openai-codex", "openai"),
+        # Retired 2026-11-23 when GLM-5.4 took its only slot.
+        "glm-5.3": ("zai", "openrouter", "opencode"),
         # Onboarded 2026-11-06; a legal specialist, in no shipped chain.
         "glm-5.3-flashx-legal": ("zai",),
         # Onboarded 2026-10-24; no shipped chain names the Highspeed tier.
@@ -283,7 +285,7 @@ class ServingRuleTests(unittest.TestCase):
             chains = effective_mixture_category_chains(tmp, Path(tmp) / "hermes")
             self.assertEqual(chains["quick"], (("glm-5.3", "low"), ("claude-opus-5", "low")))
             # An untouched category is shaped from the shipped default.
-            self.assertEqual(chains["unspecified-low"][0][0], "glm-5.3")
+            self.assertEqual(chains["unspecified-low"][0][0], "glm-5.4")
 
     def test_absent_document_leaves_chains_untouched(self) -> None:
         with TemporaryDirectory() as tmp:
